@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import { FaMapMarkerAlt, FaArrowUp, FaBars, FaTimes } from 'react-icons/fa';
 import Link from 'next/link';
+import { motion } from 'framer-motion';
 
 export default function Home() {
   const [showScroll, setShowScroll] = useState(false);
@@ -21,25 +22,40 @@ export default function Home() {
   };
 
   return (
-    <div className="bg-[#041025] text-white font-inter">
+    <div className="bg-[#041025] text-white font-inter overflow-hidden">
+
       {/* Navbar */}
-      <nav className="flex items-center justify-between px-6 py-4 bg-[#041025] fixed w-full z-30 top-0 shadow-md">
-        <div className="flex items-center space-x-2">
+      <motion.nav
+        initial={{ y: -40, opacity: 0 }}
+        animate={{ y: 0, opacity: 1 }}
+        transition={{ duration: 0.6 }}
+        className="flex items-center justify-between px-6 py-4 bg-[#041025]/80 backdrop-blur-md fixed w-full z-30 top-0 shadow-md"
+      >
+        <motion.div whileHover={{ scale: 1.05 }} className="flex items-center space-x-2">
           <span className="text-blue-500 font-extrabold text-lg sm:text-xl select-none">ImHere!!!</span>
-        </div>
+        </motion.div>
 
         {/* Desktop menu */}
         <ul className="hidden md:flex space-x-8 font-semibold text-sm">
-          <li><a className="hover:underline transition-all" href="homepage">Home</a></li>
-          <li><a className="hover:underline transition-all" href="feature">Features</a></li>
-          <li><a className="hover:underline transition-all" href="contact">Contact</a></li>
+          <motion.li whileHover={{ scale: 1.1 }}>
+            <a className="hover:text-blue-400 transition-all" href="/homepage">Home</a>
+          </motion.li>
+          <motion.li whileHover={{ scale: 1.1 }}>
+            <a className="hover:text-blue-400 transition-all" href="/feature">Features</a>
+          </motion.li>
+          <motion.li whileHover={{ scale: 1.1 }}>
+            <a className="hover:text-blue-400 transition-all" href="/contact">Contact</a>
+          </motion.li>
         </ul>
 
-        {/* Present Now - Desktop */}
-        <div className="hidden md:flex items-center space-x-1 text-sm font-semibold cursor-pointer hover:underline">
+        {/* Present now */}
+        <motion.div
+          whileHover={{ scale: 1.1 }}
+          className="hidden md:flex items-center space-x-1 text-sm font-semibold cursor-pointer hover:text-blue-400 transition"
+        >
           <span>Present Now</span>
           <FaMapMarkerAlt />
-        </div>
+        </motion.div>
 
         {/* Mobile menu icon */}
         <div className="md:hidden">
@@ -47,57 +63,93 @@ export default function Home() {
             {menuOpen ? <FaTimes size={20} /> : <FaBars size={20} />}
           </button>
         </div>
-      </nav>
+      </motion.nav>
 
       {/* Mobile menu dropdown */}
-      {menuOpen && (
-        <div className="md:hidden absolute top-16 left-0 w-full bg-[#041025] px-6 py-4 border-t border-blue-600 z-20">
-          <ul className="flex flex-col space-y-3 text-sm font-medium">
-            <li><a href="homepage" className="hover:underline">Home</a></li>
-            <li><a href="feature" className="hover:underline">Features</a></li>
-            <li><a href="#" className="hover:underline">Contact</a></li>
-            <li className="flex items-center space-x-2">
-              <span>Present Now</span>
-              <FaMapMarkerAlt />
-            </li>
-          </ul>
-        </div>
-      )}
+      <motion.div
+        initial={{ height: 0 }}
+        animate={{ height: menuOpen ? "auto" : 0 }}
+        transition={{ duration: 0.4 }}
+        className="md:hidden overflow-hidden bg-[#041025] px-6 py-2 border-t border-blue-600 z-20 absolute top-16 w-full"
+      >
+        <ul className="flex flex-col space-y-4 text-sm font-medium py-2">
+          <a href="/homepage" className="hover:text-blue-400 transition">Home</a>
+          <a href="/feature" className="hover:text-blue-400 transition">Features</a>
+          <a href="/contact" className="hover:text-blue-400 transition">Contact</a>
+          <div className="flex items-center space-x-2 hover:text-blue-400 transition">
+            <span>Present Now</span>
+            <FaMapMarkerAlt />
+          </div>
+        </ul>
+      </motion.div>
 
       {/* Hero Section */}
       <section
-        className="pt-32 pb-50 px-4 sm:px-6 flex flex-col items-center text-center overflow-hidden bg-cover bg-center bg-no-repeat"
+        className="pt-32 pb-50 px-4 sm:px-6 flex flex-col items-center text-center bg-cover bg-center bg-no-repeat relative"
         style={{
-          backgroundImage: "linear-gradient(180deg, rgba(4,16,37,1) 0%, rgba(4,16,37,0.9) 40%, rgba(28, 11, 215, 0.3) 100%), url('/bkg1.jpg')",
+          backgroundImage:
+            "linear-gradient(180deg, rgba(4,16,37,1) 0%, rgba(4,16,37,0.92) 40%, rgba(28, 11, 215, 0.2) 100%), url('/bkg1.jpg')",
         }}
       >
-        <div className="flex justify-center mb-6">
-          <img src="/imhere1.png" alt="IM HERE" className="h-20 w-auto" />
-        </div>
-        <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-[#d3c7e9] leading-tight max-w-3xl">
+        <motion.div
+          initial={{ opacity: 0, y: -30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.9 }}
+          className="flex justify-center mb-6"
+        >
+          <img src="/imhere1.png" alt="IM HERE" className="h-20 w-auto drop-shadow-xl" />
+        </motion.div>
+
+        <motion.h1
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 1 }}
+          className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-[#d3c7e9] leading-tight max-w-3xl"
+        >
           E-Presence<br />
           <span className="text-blue-400">Im Heree</span>
-        </h1>
-        <p className="mt-4 max-w-lg text-sm sm:text-base text-[#d3c7e9] px-2">
+        </motion.h1>
+
+        <motion.p
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 1.3 }}
+          className="mt-4 max-w-lg text-sm sm:text-base text-[#d3c7e9] px-3"
+        >
           Welcome to our site. This helps your organization improve presence accuracy & monitoring.
-        </p>
-        <ul className="flex flex-wrap justify-center items-center mt-6 text-xs sm:text-sm text-white/90 font-medium space-x-3 sm:space-x-6">
+        </motion.p>
+
+        <motion.ul
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 1.5 }}
+          className="flex flex-wrap justify-center items-center mt-6 text-xs sm:text-sm text-white/90 font-medium space-x-3 sm:space-x-6"
+        >
           <li>Available for:</li>
-          <li className="border-l border-white/50 pl-3">Student</li>
-          <li className="border-l border-white/50 pl-3">Employee</li>
-          <li className="border-l border-white/50 pl-3">Others</li>
-        </ul>
-        <div className="mt-8 flex flex-wrap justify-center gap-4">
+          <li className="border-l border-white/40 pl-3">Student</li>
+          <li className="border-l border-white/40 pl-3">Employee</li>
+          <li className="border-l border-white/40 pl-3">Others</li>
+        </motion.ul>
+
+        <motion.div
+          whileHover={{ scale: 1.08 }}
+          className="mt-8"
+        >
           <Link href="/choose">
-            <button className="bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-6 rounded-md min-w-[140px] transition">
+            <button className="bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-6 rounded-lg shadow-lg transition">
               Try It Now
             </button>
           </Link>
-        </div>
+        </motion.div>
       </section>
 
-      {/* Footer Section */}
-      <footer className="bg-[#041025] py-10 px-4 sm:px-8 lg:px-20 text-sm md:text-base border-t border-white/10">
+      {/* Footer */}
+      <motion.footer
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 1.1 }}
+        className="bg-[#041025] py-10 px-4 sm:px-8 lg:px-20 text-sm md:text-base border-t border-white/10"
+      >
         <div className="max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 text-center sm:text-left">
           <div>
             <h3 className="font-bold text-white mb-2">ImHere!!!</h3>
@@ -106,9 +158,9 @@ export default function Home() {
           <div>
             <h4 className="font-semibold text-white mb-2">Quick Links</h4>
             <ul className="space-y-1">
-              <li><a href="#" className="text-white/70 hover:text-white transition">Home</a></li>
-              <li><a href="#" className="text-white/70 hover:text-white transition">Features</a></li>
-              <li><a href="#" className="text-white/70 hover:text-white transition">Contact</a></li>
+              <li><a href="/homepage" className="text-white/70 hover:text-white">Home</a></li>
+              <li><a href="/feature" className="text-white/70 hover:text-white">Features</a></li>
+              <li><a href="/contact" className="text-white/70 hover:text-white">Contact</a></li>
             </ul>
           </div>
           <div>
@@ -120,17 +172,19 @@ export default function Home() {
         <div className="mt-6 text-center text-white/40 text-xs">
           © 2025 ImHere!!! All rights reserved.
         </div>
-      </footer>
+      </motion.footer>
 
-      {/* Scroll to Top */}
+      {/* Scroll to Top Button */}
       {showScroll && (
-        <button
-          aria-label="Scroll to top"
+        <motion.button
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          whileHover={{ scale: 1.15 }}
           onClick={scrollToTop}
-          className="fixed bottom-6 right-6 w-12 h-12 rounded-full bg-blue-600 text-white flex items-center justify-center shadow-lg hover:bg-blue-700 transition"
+          className="fixed bottom-6 right-6 w-12 h-12 rounded-full bg-blue-600 text-white flex items-center justify-center shadow-xl hover:bg-blue-700 transition"
         >
           <FaArrowUp />
-        </button>
+        </motion.button>
       )}
     </div>
   );

@@ -2,126 +2,169 @@
 
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { FaMapMarkerAlt, FaBars, FaTimes, FaClock, FaMapMarkedAlt, FaUserCheck, FaDatabase } from 'react-icons/fa';
+import {
+  FaMapMarkerAlt,
+  FaBars,
+  FaTimes,
+  FaClock,
+  FaMapMarkedAlt,
+  FaUserCheck,
+  FaDatabase,
+} from 'react-icons/fa';
+import { motion } from 'framer-motion';
 
 export default function FeaturePage() {
   const [menuOpen, setMenuOpen] = useState(false);
 
-  // Toggle navbar mobile
-  const toggleMenu = () => {
-    setMenuOpen(!menuOpen);
-  };
+  const toggleMenu = () => setMenuOpen(!menuOpen);
 
   useEffect(() => {
-    if (menuOpen) {
-      document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = 'unset';
-    }
+    document.body.style.overflow = menuOpen ? 'hidden' : 'unset';
   }, [menuOpen]);
 
   return (
-    <div className="bg-[#041025] text-white font-inter min-h-screen">
-      {/* Header / Navbar */}
-      <nav className="flex items-center justify-between px-6 py-4 bg-[#041025] fixed w-full z-30 top-0 border-b border-white/10">
-        <div className="flex items-center space-x-2">
+    <div className="bg-[#041025] text-white font-inter min-h-screen overflow-hidden">
+
+      {/* NAVBAR */}
+      <motion.nav
+        initial={{ y: -40, opacity: 0 }}
+        animate={{ y: 0, opacity: 1 }}
+        transition={{ duration: 0.6 }}
+        className="flex items-center justify-between px-6 py-4 bg-[#041025]/80 backdrop-blur-md fixed w-full z-30 top-0 border-b border-white/10 shadow-lg"
+      >
+        <motion.div whileHover={{ scale: 1.05 }} className="flex items-center space-x-2">
           <span className="text-blue-500 font-extrabold text-lg select-none">ImHere!!!</span>
-        </div>
+        </motion.div>
+
+        {/* Desktop Nav */}
         <ul className="hidden md:flex space-x-8 font-semibold text-sm">
-          <li><Link href="/homepage" className="hover:underline">Home</Link></li>
-          <li><Link href="/feature" className="hover:underline">Feature</Link></li>
-          <li><Link href="/contact" className="hover:underline">Contact</Link></li>
+          {['Homepage', 'Feature', 'Contact'].map((item, i) => (
+            <motion.li key={i} whileHover={{ scale: 1.1 }}>
+              <Link
+                href={`/${item.toLowerCase()}`}
+                className="hover:text-blue-400 transition"
+              >
+                {item}
+              </Link>
+            </motion.li>
+          ))}
         </ul>
-        <div className="hidden md:flex items-center space-x-1 font-semibold text-sm cursor-pointer hover:underline">
+
+        <motion.div
+          whileHover={{ scale: 1.1 }}
+          className="hidden md:flex items-center space-x-1 font-semibold text-sm cursor-pointer hover:text-blue-400"
+        >
           <span>Present Now</span>
           <FaMapMarkerAlt />
-        </div>
+        </motion.div>
 
-        {/* Mobile toggle */}
-        <div className="md:hidden">
-          <button onClick={toggleMenu} aria-label="Toggle menu">
-            {menuOpen ? <FaTimes className="text-xl" /> : <FaBars className="text-xl" />}
-          </button>
-        </div>
-      </nav>
+        {/* Mobile Toggle */}
+        <button onClick={toggleMenu} className="md:hidden">
+          {menuOpen ? <FaTimes size={22} /> : <FaBars size={22} />}
+        </button>
+      </motion.nav>
 
-      {/* Mobile Menu */}
-      {menuOpen && (
-        <div className="md:hidden fixed top-16 left-0 w-full bg-[#06163a] z-20 p-6 space-y-4 text-sm font-semibold">
-          <Link href="/" onClick={toggleMenu} className="block hover:underline">Home</Link>
-          <Link href="/feature" onClick={toggleMenu} className="block hover:underline">Feature</Link>
-          <Link href="/choose" onClick={toggleMenu} className="block hover:underline">Login</Link>
-        </div>
-      )}
+      {/* MOBILE MENU */}
+      <motion.div
+        initial={{ height: 0 }}
+        animate={{ height: menuOpen ? 'auto' : 0 }}
+        transition={{ duration: 0.4 }}
+        className="md:hidden overflow-hidden fixed top-16 left-0 w-full bg-[#06163a] z-20 p-6 space-y-4 text-sm font-semibold"
+      >
+        <Link href="/homepage" className="block hover:text-blue-400" onClick={toggleMenu}>
+          Home
+        </Link>
+        <Link href="/feature" className="block hover:text-blue-400" onClick={toggleMenu}>
+          Feature
+        </Link>
+        <Link href="/choose" className="block hover:text-blue-400" onClick={toggleMenu}>
+          Login
+        </Link>
+      </motion.div>
 
-      {/* Hero */}
+      {/* HERO SECTION */}
       <header
-        className="pt-35 pb-16 text-center bg-gradient-to-b from-[#041025] via-[#06163a] to-[#0a1f4f] px-4"
+        className="pt-40 pb-20 text-center px-4 bg-cover bg-center"
         style={{
           backgroundImage:
             "linear-gradient(360deg, rgba(4,16,37,1) 0%, rgba(4,16,37,0.9) 40%, rgba(28, 11, 215, 0.3) 100%), url('/bkg1.jpg')",
         }}
       >
-        <h1 className="text-4xl md:text-5xl font-bold text-blue-400 mb-4">Fitur Unggulan</h1>
-        <p className="text-white/70 max-w-xl mx-auto text-sm md:text-base">
-          Jelajahi fitur-fitur utama aplikasi absensi digital ImHere!!! yang dirancang untuk efisiensi dan akurasi kehadiran.
-        </p>
+        <motion.h1
+          initial={{ opacity: 0, y: 30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 1 }}
+          className="text-4xl md:text-5xl font-bold text-blue-400 mb-4 drop-shadow-lg"
+        >
+          Fitur Unggulan
+        </motion.h1>
+
+        <motion.p
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 1.3 }}
+          className="text-white/70 max-w-xl mx-auto text-sm md:text-base"
+        >
+          Jelajahi fitur aplikasi absensi digital ImHere!!! dengan desain modern,
+          efisien, dan akurat.
+        </motion.p>
       </header>
 
-      {/* Fitur Section */}
-      <section className="px-6 py-12 sm:px-12 md:px-20 max-w-6xl mx-auto">
-        
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          {/* Fitur 1 */}
-          <div className="bg-[#0a1f4f] p-6 rounded-lg border border-blue-600 shadow-lg hover:shadow-xl transition">
-            <div className="flex items-center space-x-4 mb-4">
-              <FaClock className="text-blue-400 text-3xl" />
-              <h3 className="text-xl font-semibold text-white">Absensi Real-time</h3>
-            </div>
-            <p className="text-white/70 text-sm leading-relaxed">
-              Pencatatan jam masuk secara langsung dan otomatis, memastikan akurasi kehadiran.
-            </p>
-          </div>
+      {/* FITUR SECTION */}
+      <section className="px-6 py-16 sm:px-12 md:px-20 max-w-6xl mx-auto">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
 
-          {/* Fitur 2 */}
-          <div className="bg-[#0a1f4f] p-6 rounded-lg border border-blue-600 shadow-lg hover:shadow-xl transition">
-            <div className="flex items-center space-x-4 mb-4">
-              <FaMapMarkedAlt className="text-blue-400 text-3xl" />
-              <h3 className="text-xl font-semibold text-white">Validasi Lokasi</h3>
-            </div>
-            <p className="text-white/70 text-sm leading-relaxed">
-              Sistem memverifikasi posisi pengguna sebelum absen, untuk mencegah kecurangan lokasi.
-            </p>
-          </div>
-
-          {/* Fitur 3 */}
-          <div className="bg-[#0a1f4f] p-6 rounded-lg border border-blue-600 shadow-lg hover:shadow-xl transition">
-            <div className="flex items-center space-x-4 mb-4">
-              <FaUserCheck className="text-blue-400 text-3xl" />
-              <h3 className="text-xl font-semibold text-white">Riwayat Absensi</h3>
-            </div>
-            <p className="text-white/70 text-sm leading-relaxed">
-              Riwayat absensi dapat dilihat kapan saja oleh pengguna maupun admin.
-            </p>
-          </div>
-
-          {/* Fitur 4 */}
-          <div className="bg-[#0a1f4f] p-6 rounded-lg border border-blue-600 shadow-lg hover:shadow-xl transition">
-            <div className="flex items-center space-x-4 mb-4">
-              <FaDatabase className="text-blue-400 text-3xl" />
-              <h3 className="text-xl font-semibold text-white">Database Aman</h3>
-            </div>
-            <p className="text-white/70 text-sm leading-relaxed">
-              Data pengguna dan absensi disimpan aman di Firebase Firestore secara real-time.
-            </p>
-          </div>
+          {/* Fitur Card Component */}
+          {[
+            {
+              icon: <FaClock className="text-blue-400 text-3xl" />,
+              title: 'Absensi Real-time',
+              desc: 'Pencatatan jam masuk secara langsung dan otomatis untuk memastikan akurasi kehadiran.',
+            },
+            {
+              icon: <FaMapMarkedAlt className="text-blue-400 text-3xl" />,
+              title: 'Validasi Lokasi',
+              desc: 'Sistem memverifikasi posisi pengguna untuk mencegah kecurangan lokasi.',
+            },
+            {
+              icon: <FaUserCheck className="text-blue-400 text-3xl" />,
+              title: 'Riwayat Absensi',
+              desc: 'Riwayat absensi dapat dilihat kapan saja oleh pengguna maupun admin.',
+            },
+            {
+              icon: <FaDatabase className="text-blue-400 text-3xl" />,
+              title: 'Database Aman',
+              desc: 'Data disimpan aman di Firebase Firestore dengan update real-time.',
+            },
+          ].map((fitur, index) => (
+            <motion.div
+              key={index}
+              initial={{ opacity: 0, y: 50 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: index * 0.15 }}
+              viewport={{ once: true }}
+              whileHover={{ scale: 1.05 }}
+              className="bg-[#0a1f4f] p-6 rounded-xl border border-blue-600 shadow-lg hover:shadow-2xl transition"
+            >
+              <div className="flex items-center space-x-4 mb-4">
+                {fitur.icon}
+                <h3 className="text-xl font-semibold text-white">{fitur.title}</h3>
+              </div>
+              <p className="text-white/70 text-sm leading-relaxed">{fitur.desc}</p>
+            </motion.div>
+          ))}
         </div>
       </section>
 
-      {/* Footer */}
-      <footer className="py-10 px-6 text-center border-t border-white/10 bg-[#041025] text-sm text-white/60">
+      {/* FOOTER */}
+      <motion.footer
+        initial={{ opacity: 0 }}
+        whileInView={{ opacity: 1 }}
+        transition={{ duration: 1 }}
+        className="py-10 px-6 text-center border-t border-white/10 bg-[#041025] text-sm text-white/60"
+      >
         © 2025 ImHere!!! — All rights reserved.
-      </footer>
+      </motion.footer>
     </div>
   );
 }

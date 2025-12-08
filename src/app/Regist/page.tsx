@@ -61,7 +61,7 @@ export default function Register() {
         backgroundBlendMode: 'overlay',
       }}
     >
-      <div className="bg-gradient-to-b from-white/90 to-blue-100 p-10 rounded-2xl shadow-xl w-full max-w-md border-4 border-blue-300">
+      <div className="relative backdrop-blur-xl bg-white/10 p-10 rounded-3xl shadow-2xl w-full max-w-md border border-blue-900/40">
 
         <button
           type="button"
@@ -91,7 +91,7 @@ export default function Register() {
                   value={formData.username}
                   onChange={handleChange}
                   placeholder="Masukkan username"
-                  className="w-full p-3 rounded-md border bg-white border border-blue-200 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  className="w-full p-3 rounded-md bg-blue-950/30 text-white border border-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 transition"
                 />
               </div>
 
@@ -104,7 +104,7 @@ export default function Register() {
                   value={formData.namaLengkap}
                   onChange={handleChange}
                   placeholder="Masukkan nama lengkap"
-                  className="w-full p-3 rounded-md border bg-white border border-blue-200 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  className="w-full p-3 rounded-md bg-blue-950/30 text-white border border-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 transition"
                 />
               </div>
 
@@ -117,7 +117,7 @@ export default function Register() {
                   value={formData.noTelp}
                   onChange={handleChange}
                   placeholder="08xxxxxxxxxx"
-                  className="w-full p-3 rounded-md border bg-white border border-blue-200 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  className="w-full p-3 rounded-md bg-blue-950/30 text-white border border-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 transition"
                 />
               </div>
             </>
